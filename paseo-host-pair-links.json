@@ -1,0 +1,191 @@
+{
+  "exportedAt": "2026-06-01T01:17:47.322Z",
+  "source": "000010.log",
+  "sourceEncoding": "utf8",
+  "storageKey": "@paseo:daemon-registry",
+  "registry": [
+    {
+      "serverId": "srv_PybX2Bfbt-VE",
+      "label": "DESKTOP-GUKPRO1",
+      "lifecycle": {},
+      "connections": [
+        {
+          "id": "direct:localhost:6767",
+          "type": "directTcp",
+          "endpoint": "localhost:6767",
+          "useTls": false
+        }
+      ],
+      "preferredConnectionId": "direct:localhost:6767",
+      "createdAt": "2026-05-31T01:08:11.076Z",
+      "updatedAt": "2026-06-01T01:12:08.763Z"
+    },
+    {
+      "serverId": "srv_Dvs5mvwb0zBg",
+      "label": "�g:g",
+      "lifecycle": {},
+      "connections": [
+        {
+          "id": "relay:139.224.102.229:80",
+          "type": "relay",
+          "relayEndpoint": "139.224.102.229:80",
+          "useTls": false,
+          "daemonPublicKeyB64": "JStEfClBCxAKo4ilP18ZgxU3F2kOxXdEr1dLN0c6hCo="
+        }
+      ],
+      "preferredConnectionId": "relay:139.224.102.229:80",
+      "createdAt": "2026-05-31T01:16:00.287Z",
+      "updatedAt": "2026-05-31T01:24:46.472Z"
+    },
+    {
+      "serverId": "srv_qFhtR9DGsH_U",
+      "label": "115.120.94.95",
+      "lifecycle": {},
+      "connections": [
+        {
+          "id": "relay:139.224.102.229:80",
+          "type": "relay",
+          "relayEndpoint": "139.224.102.229:80",
+          "useTls": false,
+          "daemonPublicKeyB64": "ZAVDFvV46YGLoKjezZ8cNL0VF/UDA+WXlJvrimm1ySs="
+        }
+      ],
+      "preferredConnectionId": "relay:139.224.102.229:80",
+      "createdAt": "2026-05-31T12:04:14.897Z",
+      "updatedAt": "2026-05-31T12:04:28.966Z"
+    }
+  ],
+  "pairLinks": [
+    {
+      "serverId": "srv_PybX2Bfbt-VE",
+      "label": "DESKTOP-GUKPRO1",
+      "preferredConnectionId": "direct:localhost:6767",
+      "connections": [
+        {
+          "id": "direct:localhost:6767",
+          "type": "directTcp",
+          "endpoint": "localhost:6767",
+          "useTls": false
+        }
+      ],
+      "createdAt": "2026-05-31T01:08:11.076Z",
+      "updatedAt": "2026-06-01T01:12:08.763Z",
+      "pairLink": "https://app.paseo.sh/#offer=eyJ2IjoyLCJzZXJ2ZXJJZCI6InNydl9QeWJYMkJmYnQtVkUiLCJkYWVtb25QdWJsaWNLZXlCNjQiOiJuK2xoU0JrdHp0TEtETVNmeHJaRVdoeWZ2L2JTME10MXF2ZDlFQ3NzZmtFPSIsInJlbGF5Ijp7ImVuZHBvaW50IjoicmVsYXkucGFzZW8uc2g6NDQzIiwidXNlVGxzIjp0cnVlfX0",
+      "offer": {
+        "v": 2,
+        "serverId": "srv_PybX2Bfbt-VE",
+        "daemonPublicKeyB64": "n+lhSBktztLKDMSfxrZEWhyfv/bS0Mt1qvd9ECssfkE=",
+        "relay": {
+          "endpoint": "relay.paseo.sh:443",
+          "useTls": true
+        }
+      }
+    },
+    {
+      "serverId": "srv_Dvs5mvwb0zBg",
+      "label": "�g:g",
+      "preferredConnectionId": "relay:139.224.102.229:80",
+      "connections": [
+        {
+          "id": "relay:139.224.102.229:80",
+          "type": "relay",
+          "relayEndpoint": "139.224.102.229:80",
+          "useTls": false,
+          "daemonPublicKeyB64": "JStEfClBCxAKo4ilP18ZgxU3F2kOxXdEr1dLN0c6hCo="
+        }
+      ],
+      "createdAt": "2026-05-31T01:16:00.287Z",
+      "updatedAt": "2026-05-31T01:24:46.472Z",
+      "pairLink": "https://app.paseo.sh/#offer=eyJ2IjoyLCJzZXJ2ZXJJZCI6InNydl9EdnM1bXZ3YjB6QmciLCJkYWVtb25QdWJsaWNLZXlCNjQiOiJKU3RFZkNsQkN4QUtvNGlsUDE4Wmd4VTNGMmtPeFhkRXIxZExOMGM2aENvPSIsInJlbGF5Ijp7ImVuZHBvaW50IjoiMTM5LjIyNC4xMDIuMjI5OjgwIiwidXNlVGxzIjpmYWxzZX19",
+      "offer": {
+        "v": 2,
+        "serverId": "srv_Dvs5mvwb0zBg",
+        "daemonPublicKeyB64": "JStEfClBCxAKo4ilP18ZgxU3F2kOxXdEr1dLN0c6hCo=",
+        "relay": {
+          "endpoint": "139.224.102.229:80",
+          "useTls": false
+        }
+      }
+    },
+    {
+      "serverId": "srv_qFhtR9DGsH_U",
+      "label": "115.120.94.95",
+      "preferredConnectionId": "relay:139.224.102.229:80",
+      "connections": [
+        {
+          "id": "relay:139.224.102.229:80",
+          "type": "relay",
+          "relayEndpoint": "139.224.102.229:80",
+          "useTls": false,
+          "daemonPublicKeyB64": "ZAVDFvV46YGLoKjezZ8cNL0VF/UDA+WXlJvrimm1ySs="
+        }
+      ],
+      "createdAt": "2026-05-31T12:04:14.897Z",
+      "updatedAt": "2026-05-31T12:04:28.966Z",
+      "pairLink": "https://app.paseo.sh/#offer=eyJ2IjoyLCJzZXJ2ZXJJZCI6InNydl9xRmh0UjlER3NIX1UiLCJkYWVtb25QdWJsaWNLZXlCNjQiOiJaQVZERnZWNDZZR0xvS2plelo4Y05MMFZGL1VEQStXWGxKdnJpbW0xeVNzPSIsInJlbGF5Ijp7ImVuZHBvaW50IjoiMTM5LjIyNC4xMDIuMjI5OjgwIiwidXNlVGxzIjpmYWxzZX19",
+      "offer": {
+        "v": 2,
+        "serverId": "srv_qFhtR9DGsH_U",
+        "daemonPublicKeyB64": "ZAVDFvV46YGLoKjezZ8cNL0VF/UDA+WXlJvrimm1ySs=",
+        "relay": {
+          "endpoint": "139.224.102.229:80",
+          "useTls": false
+        }
+      }
+    }
+  ],
+  "mobileRegistry": [
+    {
+      "serverId": "srv_PybX2Bfbt-VE",
+      "label": "DESKTOP-GUKPRO1",
+      "lifecycle": {},
+      "connections": [
+        {
+          "id": "relay:wss:relay.paseo.sh:443",
+          "type": "relay",
+          "relayEndpoint": "relay.paseo.sh:443",
+          "useTls": true,
+          "daemonPublicKeyB64": "n+lhSBktztLKDMSfxrZEWhyfv/bS0Mt1qvd9ECssfkE="
+        }
+      ],
+      "preferredConnectionId": "relay:wss:relay.paseo.sh:443",
+      "createdAt": "2026-05-31T01:08:11.076Z",
+      "updatedAt": "2026-06-01T01:21:49.718Z"
+    },
+    {
+      "serverId": "srv_Dvs5mvwb0zBg",
+      "label": "g:g",
+      "lifecycle": {},
+      "connections": [
+        {
+          "id": "relay:139.224.102.229:80",
+          "type": "relay",
+          "relayEndpoint": "139.224.102.229:80",
+          "useTls": false,
+          "daemonPublicKeyB64": "JStEfClBCxAKo4ilP18ZgxU3F2kOxXdEr1dLN0c6hCo="
+        }
+      ],
+      "preferredConnectionId": "relay:139.224.102.229:80",
+      "createdAt": "2026-05-31T01:16:00.287Z",
+      "updatedAt": "2026-06-01T01:21:49.718Z"
+    },
+    {
+      "serverId": "srv_qFhtR9DGsH_U",
+      "label": "115.120.94.95",
+      "lifecycle": {},
+      "connections": [
+        {
+          "id": "relay:139.224.102.229:80",
+          "type": "relay",
+          "relayEndpoint": "139.224.102.229:80",
+          "useTls": false,
+          "daemonPublicKeyB64": "ZAVDFvV46YGLoKjezZ8cNL0VF/UDA+WXlJvrimm1ySs="
+        }
+      ],
+      "preferredConnectionId": "relay:139.224.102.229:80",
+      "createdAt": "2026-05-31T12:04:14.897Z",
+      "updatedAt": "2026-06-01T01:21:49.718Z"
+    }
+  ],
+  "mobileRegistryNote": "Relay-only registry generated from pairLinks for Android emulator import."
+}

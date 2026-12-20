@@ -19,7 +19,6 @@ const escapedAppSrcRoot = appSrcRoot
   .map((segment) => segment.replace(/[|\\{}()[\]^$+*?.]/g, "\\$&"))
   .join("[\\\\/]");
 const pathSeparatorPattern = "[\\\\/]";
-
 config.resolver.extraNodeModules = {
   ...config.resolver.extraNodeModules,
   react: path.join(appNodeModulesRoot, "react"),
@@ -66,6 +65,11 @@ function resolveWithCustomWebOverlay(context, moduleName, platform) {
 }
 
 config.resolver.resolveRequest = (context, moduleName, platform) => {
+  if (moduleName.startsWith("@/")) {
+    const aliasModuleName = path.join(appSrcRoot, moduleName.slice(2));
+    return resolveWithCustomWebOverlay(context, aliasModuleName, platform);
+  }
+
   const origin = context.originModulePath;
   if (origin && origin.startsWith(relaySrcRoot) && moduleName.endsWith(".js")) {
     const tsModuleName = moduleName.replace(/\.js$/, ".ts");

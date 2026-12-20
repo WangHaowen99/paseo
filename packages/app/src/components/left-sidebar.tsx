@@ -1,5 +1,5 @@
 import { router, usePathname } from "expo-router";
-import { FolderPlus, Home, MessagesSquare, Settings, X } from "lucide-react-native";
+import { FolderPlus, Home, MessagesSquare, Settings, Smartphone, X } from "lucide-react-native";
 import {
   type Dispatch,
   memo,
@@ -33,6 +33,7 @@ import Animated, {
 import { useSafeAreaInsets } from "react-native-safe-area-context";
 import { StyleSheet, useUnistyles } from "react-native-unistyles";
 import { TitlebarDragRegion } from "@/components/desktop/titlebar-drag-region";
+import { PairDeviceModal } from "@/desktop/components/pair-device-modal";
 import { SidebarHeaderRow } from "@/components/sidebar/sidebar-header-row";
 import { Combobox, ComboboxItem, type ComboboxOption } from "@/components/ui/combobox";
 import { Shortcut } from "@/components/ui/shortcut";
@@ -41,6 +42,7 @@ import { useIsCompactFormFactor } from "@/constants/layout";
 import { isWeb } from "@/constants/platform";
 import { useSidebarAnimation } from "@/contexts/sidebar-animation-context";
 import { useOpenProjectPicker } from "@/hooks/use-open-project-picker";
+import { useIsLocalDaemon } from "@/hooks/use-is-local-daemon";
 import { useShortcutKeys } from "@/hooks/use-shortcut-keys";
 import { useSidebarShortcutModel } from "@/hooks/use-sidebar-shortcut-model";
 import {
@@ -68,6 +70,7 @@ import { SidebarCalloutSlot } from "./sidebar-callout-slot";
 import { SidebarWorkspaceList } from "./sidebar-workspace-list";
 
 const MIN_CHAT_WIDTH = 400;
+const PAIR_DEVICE_OPTION_ID = "__pair_device__";
 
 type SidebarShortcutModel = ReturnType<typeof useSidebarShortcutModel>;
 type SidebarTheme = ReturnType<typeof useUnistyles>["theme"];
@@ -144,6 +147,7 @@ export const LeftSidebar = memo(function LeftSidebar({
     return trimmed && trimmed.length > 0 ? trimmed : activeDaemon.serverId;
   }, [activeDaemon]);
   const activeHostSnapshot = useHostRuntimeSnapshot(activeServerId ?? "");
+  const isActiveHostLocalDaemon = useIsLocalDaemon(activeServerId ?? "");
   const activeHostStatus = activeServerId
     ? (activeHostSnapshot?.connectionStatus ?? "connecting")
     : "idle";
@@ -153,13 +157,25 @@ export const LeftSidebar = memo(function LeftSidebar({
     activeHostStatusColor = theme.colors.palette.amber[500];
   else activeHostStatusColor = theme.colors.palette.red[500];
   const hostOptions = useMemo(
-    () =>
-      daemons.map((daemon) => ({
+    () => [
+      ...daemons.map((daemon) => ({
         id: daemon.serverId,
         label: daemon.label?.trim() || daemon.serverId,
       })),
-    [daemons],
+      ...(isActiveHostLocalDaemon
+        ? [
+            {
+              id: PAIR_DEVICE_OPTION_ID,
+              label: "Pair device",
+            },
+          ]
+        : []),
+    ],
+    [daemons, isActiveHostLocalDaemon],
   );
+  const [isPairDeviceVisible, setIsPairDeviceVisible] = useState(false);
+  const closePairDevice = useCallback(() => setIsPairDeviceVisible(false), []);
+
   const renderHostOption = useCallback(
     ({
       option,
@@ -171,15 +187,20 @@ export const LeftSidebar = memo(function LeftSidebar({
       selected: boolean;
       active: boolean;
       onPress: () => void;
-    }) => (
-      <HostSwitchOption
-        serverId={option.id}
-        label={option.label}
-        selected={selected}
-        active={active}
-        onPress={onPress}
-      />
-    ),
+    }) => {
+      if (option.id === PAIR_DEVICE_OPTION_ID) {
+        return <PairDeviceOption active={active} onPress={onPress} />;
+      }
+      return (
+        <HostSwitchOption
+          serverId={option.id}
+          label={option.label}
+          selected={selected}
+          active={active}
+          onPress={onPress}
+        />
+      );
+    },
     [],
   );
   const hostTriggerRef = useRef<View | null>(null);
@@ -248,6 +269,11 @@ export const LeftSidebar = memo(function LeftSidebar({
       if (!nextServerId) {
         return;
       }
+      if (nextServerId === PAIR_DEVICE_OPTION_ID) {
+        setIsHostPickerOpen(false);
+        setIsPairDeviceVisible(true);
+        return;
+      }
       const nextPath = mapPathnameToServer(pathname, nextServerId);
       setIsHostPickerOpen(false);
       router.push(nextPath);
@@ -278,30 +304,44 @@ export const LeftSidebar = memo(function LeftSidebar({
 
   if (isCompactLayout) {
     return (
-      <MobileSidebar
-        {...sharedProps}
-        insetsTop={insets.top}
-        insetsBottom={insets.bottom}
-        isOpen={isOpen}
-        closeToAgent={showMobileAgent}
-        handleOpenProject={handleOpenProjectMobile}
-        handleHome={handleHomeMobile}
-        handleSettings={handleSettingsMobile}
-        handleViewMoreNavigate={handleViewMoreNavigate}
-      />
+      <>
+        <MobileSidebar
+          {...sharedProps}
+          insetsTop={insets.top}
+          insetsBottom={insets.bottom}
+          isOpen={isOpen}
+          closeToAgent={showMobileAgent}
+          handleOpenProject={handleOpenProjectMobile}
+          handleHome={handleHomeMobile}
+          handleSettings={handleSettingsMobile}
+          handleViewMoreNavigate={handleViewMoreNavigate}
+        />
+        <PairDeviceModal
+          visible={isPairDeviceVisible}
+          onClose={closePairDevice}
+          testID="sidebar-pair-device-modal"
+        />
+      </>
     );
   }
 
   return (
-    <DesktopSidebar
-      {...sharedProps}
-      insetsTop={insets.top}
-      isOpen={isOpen}
-      handleOpenProject={handleOpenProjectDesktop}
-      handleHome={handleHomeDesktop}
-      handleSettings={handleSettingsDesktop}
-      handleViewMore={handleViewMoreNavigate}
-    />
+    <>
+      <DesktopSidebar
+        {...sharedProps}
+        insetsTop={insets.top}
+        isOpen={isOpen}
+        handleOpenProject={handleOpenProjectDesktop}
+        handleHome={handleHomeDesktop}
+        handleSettings={handleSettingsDesktop}
+        handleViewMore={handleViewMoreNavigate}
+      />
+      <PairDeviceModal
+        visible={isPairDeviceVisible}
+        onClose={closePairDevice}
+        testID="sidebar-pair-device-modal"
+      />
+    </>
   );
 });
 
@@ -366,6 +406,24 @@ function HostSwitchOption({
       selected={selected}
       active={active}
       onPress={onPress}
+    />
+  );
+}
+
+function PairDeviceOption({ active, onPress }: { active: boolean; onPress: () => void }) {
+  const { theme } = useUnistyles();
+  const leadingSlot = useMemo(
+    () => <Smartphone size={16} color={theme.colors.foregroundMuted} />,
+    [theme.colors.foregroundMuted],
+  );
+  return (
+    <ComboboxItem
+      label="Pair device"
+      description="Show QR code and link"
+      active={active}
+      leadingSlot={leadingSlot}
+      onPress={onPress}
+      testID="sidebar-pair-device"
     />
   );
 }
