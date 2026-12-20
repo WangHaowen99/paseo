@@ -15,6 +15,10 @@ import {
   parseWorkspaceOpenIntent,
   type WorkspaceOpenIntent,
 } from "@/utils/host-routes";
+import {
+  updateMountedWorkspaceSelections,
+  workspaceSelectionsEqual,
+} from "@/utils/workspace-deck-selections";
 import { prepareWorkspaceTab } from "@/utils/workspace-navigation";
 import { isWeb } from "@/constants/platform";
 
@@ -152,12 +156,7 @@ function HostWorkspaceRouteContent() {
   return <WorkspaceDeck />;
 }
 
-function areWorkspaceSelectionsEqual(
-  left: ActiveWorkspaceSelection | null,
-  right: ActiveWorkspaceSelection | null,
-): boolean {
-  return left?.serverId === right?.serverId && left?.workspaceId === right?.workspaceId;
-}
+const WORKSPACE_DECK_MOUNT_CAP = 3;
 
 function WorkspaceDeck() {
   const activeSelection = useActiveWorkspaceSelection();
@@ -169,12 +168,13 @@ function WorkspaceDeck() {
     if (!activeSelection) {
       return;
     }
-    setMountedSelections((current) => {
-      if (current.some((selection) => areWorkspaceSelectionsEqual(selection, activeSelection))) {
-        return current;
-      }
-      return [...current, activeSelection];
-    });
+    setMountedSelections((current) =>
+      updateMountedWorkspaceSelections({
+        current,
+        active: activeSelection,
+        cap: WORKSPACE_DECK_MOUNT_CAP,
+      }),
+    );
   }, [activeSelection]);
 
   if (!activeSelection) {
@@ -184,7 +184,7 @@ function WorkspaceDeck() {
   return (
     <View style={styles.deck}>
       {mountedSelections.map((selection) => {
-        const isActive = areWorkspaceSelectionsEqual(selection, activeSelection);
+        const isActive = workspaceSelectionsEqual(selection, activeSelection);
         return (
           <View
             key={`${selection.serverId}:${selection.workspaceId}`}
