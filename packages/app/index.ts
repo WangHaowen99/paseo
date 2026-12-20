@@ -8,4 +8,25 @@ polyfillScreenOrientation();
 
 // Configure Unistyles before Expo Router pulls in any components using StyleSheet.
 import "./src/styles/unistyles";
-import "expo-router/entry";
+
+import Head from "expo-router/head";
+import { ExpoRoot } from "expo-router/build/ExpoRoot";
+import { renderRootComponent } from "expo-router/build/renderRootComponent";
+import React from "react";
+
+const ctx = require.context(
+  "./src/app",
+  true,
+  /^(?:\.\/)(?!(?:(?:(?:.*\+api)|(?:\+html)|(?:\+middleware)))\.[tj]sx?$).*(?:\.android|\.native)?\.[tj]sx?$/,
+  "sync",
+);
+
+function App() {
+  return React.createElement(
+    Head.Provider,
+    null,
+    React.createElement(ExpoRoot, { context: ctx }),
+  );
+}
+
+renderRootComponent(App);
